@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanAwaz — Apni Awaaz, MP Tak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🎙️</span>
+        <span class="brand-name">Jan<strong>Awaz</strong></span>
+      </div>
+      <span class="brand-tagline">Track 01 · People's Priorities</span>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Build with AI · Code for Communities · Google Cloud</p>
+      <h1>Aapki baat,<br><span class="highlight">seedha MP tak.</span></h1>
+      <p class="hero-sub">Apni locality ki zaroorat batayein — road ho, school ho, ya paani. AI har awaaz ko samjhega, priority mein rakhega, aur sahi haath tak pahunchayega.</p>
+
+      <!-- Live counter -->
+      <div class="counter-pill">
+        <span class="counter-dot"></span>
+        <span id="counterText">Loading…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Form ── -->
+  <main class="form-section">
+    <div class="form-card" id="formCard">
+
+      <div class="form-header">
+        <h2>Apni samasya darj karein</h2>
+        <p>Hindi ya English — jisme aasaan lage, usi mein likhein.</p>
+      </div>
+
+      <!-- Step 1: Who are you -->
+      <div class="field-group">
+        <label class="field-label" for="nameInput">Aapka naam <span class="optional">(optional)</span></label>
+        <input class="field-input" id="nameInput" type="text" placeholder="Jaise: Ramesh Kumar" autocomplete="off">
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="localityInput">Locality / Mohalla <span class="req">*</span></label>
+          <input class="field-input" id="localityInput" type="text" placeholder="Jaise: Sector 14, Ghaziabad" autocomplete="off">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="districtInput">Zila <span class="req">*</span></label>
+          <input class="field-input" id="districtInput" type="text" placeholder="Jaise: Ghaziabad" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Step 2: Category -->
+      <div class="field-group">
+        <label class="field-label">Samasya kis baare mein hai? <span class="req">*</span></label>
+        <div class="category-grid" id="categoryGrid">
+          <button class="cat-btn" data-cat="roads" type="button">🛣️ Sadak / Pul</button>
+          <button class="cat-btn" data-cat="water" type="button">💧 Paani / Naali</button>
+          <button class="cat-btn" data-cat="education" type="button">📚 School / Shiksha</button>
+          <button class="cat-btn" data-cat="health" type="button">🏥 Swasthya / Aspatal</button>
+          <button class="cat-btn" data-cat="electricity" type="button">⚡ Bijli</button>
+          <button class="cat-btn" data-cat="safety" type="button">🛡️ Suraksha</button>
+          <button class="cat-btn" data-cat="environment" type="button">🌿 Pradushan</button>
+          <button class="cat-btn" data-cat="other" type="button">📌 Anya</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Description -->
+      <div class="field-group">
+        <label class="field-label" for="descInput">Apni baat likhein <span class="req">*</span></label>
+        <textarea class="field-textarea" id="descInput" rows="5"
+          placeholder="Jaise: Hamare mohalle mein pichle 6 mahine se sadak toot hui hai. Barish mein paani bharr jaata hai aur log gir jaate hain. Bachon ko school jaane mein taklif hoti hai…"></textarea>
+        <div class="char-count"><span id="charCount">0</span> / 500</div>
+      </div>
+
+      <!-- Urgency -->
+      <div class="field-group">
+        <label class="field-label">Kitni zaroorat hai? <span class="req">*</span></label>
+        <div class="urgency-row" id="urgencyRow">
+          <button class="urg-btn" data-urg="1" type="button">😐 Thoda</button>
+          <button class="urg-btn" data-urg="2" type="button">😟 Zyada</button>
+          <button class="urg-btn" data-urg="3" type="button">🚨 Bahut Zyada</button>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" type="button" disabled>
+        Apni awaaz bhejein →
+      </button>
+
+    </div>
+
+    <!-- Success state -->
+    <div class="success-card" id="successCard" hidden>
+      <div class="success-icon">✅</div>
+      <h2>Awaaz pahunch gayi!</h2>
+      <p>Aapki samasya darj ho gayi hai. Yeh <strong id="successCategory">—</strong> category mein rakhi gayi hai.</p>
+      <div class="success-id">Report ID: <span id="successId">—</span></div>
+      <button class="another-btn" id="anotherBtn" type="button">Ek aur samasya batayein</button>
+      <a class="dashboard-link" href="dashboard.html">MP Dashboard dekhein →</a>
+    </div>
+
+  </main>
+
+  <!-- ── Categories info strip ── -->
+  <section class="stats-strip" id="statsStrip">
+    <div class="stats-inner">
+      <p class="stats-label">Abhi tak ki top samasyas:</p>
+      <div class="stats-row" id="statsRow">
+        <span class="stat-chip loading">Loading…</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>JanAwaz · Build with AI: Code for Communities · Google Cloud Hackathon 2026</p>
+  </footer>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

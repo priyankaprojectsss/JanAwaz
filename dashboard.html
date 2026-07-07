@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanAwaz — MP Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+
+<div class="dash-page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span>🎙️</span>
+      <span>Jan<strong>Awaz</strong></span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="snav-btn snav-active" data-view="overview" type="button">📊 Overview</button>
+      <button class="snav-btn" data-view="submissions" type="button">📋 All Submissions</button>
+      <button class="snav-btn" data-view="priorities" type="button">🎯 AI Priorities</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="back-link">← Citizen Form</a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="dash-main">
+
+    <!-- Top bar -->
+    <div class="dash-topbar">
+      <div>
+        <h1 class="dash-title" id="viewTitle">Overview</h1>
+        <p class="dash-sub">Real-time citizen submissions — powered by JanAwaz</p>
+      </div>
+      <div class="dash-live">
+        <span class="live-dot"></span>
+        <span id="totalCount">0</span> submissions
+      </div>
+    </div>
+
+    <!-- ══ OVERVIEW VIEW ══ -->
+    <div class="dash-view" id="view-overview">
+
+      <!-- Stat cards -->
+      <div class="stat-cards" id="statCards">
+        <div class="stat-card loading-card">Loading…</div>
+      </div>
+
+      <!-- Category breakdown -->
+      <div class="dash-section">
+        <h3 class="section-title">Submissions by Category</h3>
+        <div class="bar-chart" id="barChart">
+          <div class="bar-loading">Loading data…</div>
+        </div>
+      </div>
+
+      <!-- Urgency breakdown -->
+      <div class="dash-section">
+        <h3 class="section-title">Urgency Distribution</h3>
+        <div class="urgency-bars" id="urgencyBars">
+          <div class="bar-loading">Loading data…</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══ SUBMISSIONS VIEW ══ -->
+    <div class="dash-view" id="view-submissions" hidden>
+      <div class="filter-row">
+        <select class="filter-select" id="categoryFilter">
+          <option value="">All Categories</option>
+          <option value="roads">Sadak / Pul</option>
+          <option value="water">Paani / Naali</option>
+          <option value="education">School / Shiksha</option>
+          <option value="health">Swasthya / Aspatal</option>
+          <option value="electricity">Bijli</option>
+          <option value="safety">Suraksha</option>
+          <option value="environment">Pradushan</option>
+          <option value="other">Anya</option>
+        </select>
+        <select class="filter-select" id="urgencyFilter">
+          <option value="">All Urgency</option>
+          <option value="3">🚨 Bahut Zyada</option>
+          <option value="2">😟 Zyada</option>
+          <option value="1">😐 Thoda</option>
+        </select>
+      </div>
+      <div class="submissions-list" id="submissionsList">
+        <div class="bar-loading">Loading submissions…</div>
+      </div>
+    </div>
+
+    <!-- ══ AI PRIORITIES VIEW ══ -->
+    <div class="dash-view" id="view-priorities" hidden>
+      <div class="ai-header">
+        <div class="ai-badge">✨ AI Generated</div>
+        <p class="ai-note">Gemini AI ne saari submissions analyze karke ye priority list banayi hai — high urgency aur frequency ke basis pe.</p>
+      </div>
+      <div class="priorities-list" id="prioritiesList">
+        <div class="bar-loading">Loading AI priorities…</div>
+      </div>
+      <button class="refresh-ai-btn" id="refreshAiBtn" type="button">
+        ✨ Refresh AI Analysis
+      </button>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
